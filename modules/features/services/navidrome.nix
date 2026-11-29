@@ -85,7 +85,7 @@
               EnableWebPEncoding = true;
               ImageCacheSize = "256GB";
               LastFM = {
-                Enabled = true;
+                Enabled = false;
                 Language = "de,en";
               };
               # PasswordEncryptionKey = ""; # TODO add key with sops
