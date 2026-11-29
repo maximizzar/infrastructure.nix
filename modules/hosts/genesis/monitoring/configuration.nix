@@ -20,7 +20,6 @@
 
       grafana_domain = "grafana." + host.hostName + "." + host.domain;
       prometheus_domain = "prometheus." + host.hostName + "." + host.domain;
-      wakapi_domain = "wakapi." + host.hostName + "." + host.domain;
       dashboards = {
         node-exporter = {
           id = 1860;
@@ -66,17 +65,10 @@
           webroot = "/var/lib/acme/acme-challenge";
           postRun = "systemctl reload nginx";
         };
-        "${wakapi_domain}" = {
-          domain = wakapi_domain;
-          webroot = "/var/lib/acme/acme-challenge";
-          postRun = "systemctl reload nginx";
-        };
-
       };
 
       users.users."${config.services.nginx.user}".extraGroups = [
         "grafana"
-        "wakapi"
       ];
 
       services = {
@@ -85,16 +77,11 @@
           enableTCPIP = false;
           ensureDatabases = [
             config.services.grafana.settings.database.name
-            config.services.wakapi.database.name
           ];
 
           ensureUsers = [
             {
               name = config.services.grafana.settings.database.user;
-              ensureDBOwnership = true;
-            }
-            {
-              name = config.services.wakapi.database.user;
               ensureDBOwnership = true;
             }
           ];
@@ -144,29 +131,6 @@
 
           locations."/" = {
             proxyPass = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
-            proxyWebsockets = true;
-          };
-
-        };
-
-        nginx.virtualHosts."${wakapi_domain}" = {
-          serverName = wakapi_domain;
-
-          sslCertificate = "/var/lib/acme/${wakapi_domain}/fullchain.pem";
-          sslCertificateKey = "/var/lib/acme/${wakapi_domain}/key.pem";
-          sslTrustedCertificate = "/var/lib/acme/${wakapi_domain}/chain.pem";
-
-          forceSSL = true;
-          kTLS = true;
-          enableACME = true;
-
-          quic = true;
-          extraConfig = ''
-            add_header Alt-Svc 'h3=":443"; ma=86400' always;
-          '';
-
-          locations."/" = {
-            proxyPass = "http://unix:${config.services.wakapi.settings.server.listen_socket}";
             proxyWebsockets = true;
           };
 
@@ -348,53 +312,6 @@
             }
           ];
         };
-
-        wakapi = {
-          enable = true;
-          settings = {
-            server = {
-              listen_ipv4 = "-";
-              listen_ipv6 = "-";
-              listen_socket = "/run/wakapi";
-              listen_socket_mode = 0660;
-
-              public_url = "wakapi.monitoring.services.genesis.maximizzar.org";
-              # public_url = "https://wakapi.maximizzar.org";
-            };
-
-            app = {
-              leaderboard_enabled = true;
-              leaderboard_scope = "14_days";
-              leaderboard_require_auth = true;
-            };
-
-            db = {
-              host = "/run/postgresql";
-              port = 5432;
-              user = "wakapi";
-              name = "wakapi";
-              dialect = "postgres";
-            };
-
-            security = {
-              disable_local_auth = true;
-              invite_codes = false;
-              disable_frontpage = false;
-              expose_metrics = true;
-            };
-
-          };
-
-          database = {
-            dialect = "postgres";
-            createLocally = true;
-          };
-          environmentFiles = [
-            (myLib.getSecretPath "wakapi/environmentFiles/WAKAPI_PASSWORD_SALT")
-            (myLib.getSecretPath "wakapi/environmentFiles/WAKAPI_DB_PASSWORD")
-          ];
-        };
-
       };
 
       # Own custom Modules

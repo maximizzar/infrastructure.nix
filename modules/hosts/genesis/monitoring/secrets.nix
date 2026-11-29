@@ -29,16 +29,6 @@
             owner = "fritz-exporter";
             inherit group mode;
           };
-        }
-        // {
-          "wakapi/environmentFiles/WAKAPI_PASSWORD_SALT" = {
-            owner = "wakapi";
-            inherit group mode;
-          };
-          "wakapi/environmentFiles/WAKAPI_DB_PASSWORD" = {
-            owner = "wakapi";
-            inherit group mode;
-          };
         };
     };
   };
