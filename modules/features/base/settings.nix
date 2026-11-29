@@ -10,7 +10,7 @@
         automatic = true;
         persistent = true;
         randomizedDelaySec = "1800";
-        options = "--delete-older-than 7d";
+        options = "--delete-older-than 15d";
       };
 
       optimise = {

@@ -43,10 +43,10 @@ in
 
   workstation = {
     hostName = "workstation";
-    domain = "workstation";
+    domain = infra_domain;
 
-    Ipv4Address = "";
-    Ipv6Address = "";
+    MACAddress = "06:1E:D7:44:28:41";
+    Ipv6Address = "fd80:3aa8:691a:ff03:61e:d7ff:fe44:2841";
 
     network = "lan";
   };

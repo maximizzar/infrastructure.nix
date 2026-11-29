@@ -29,14 +29,7 @@
 
     # Add Programms
     programs = {
-      firefox.enable = true;
-      chromium = {
-        enable = true;
-        enablePlasmaBrowserIntegration = true;
-      };
-
       kdeconnect.enable = true;
-      mtr.enable = true;
     };
 
     # Use k-ssh ask-pass to store ssh passphrases in keyring

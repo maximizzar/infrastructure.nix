@@ -11,7 +11,7 @@
     }:
     {
       programs.firefox = {
-        enable = config.features.desktop.enable;
+        enable = lib.mkDefault config.features.desktop.enable;
 
         policies = {
           # Updates & Background Services
