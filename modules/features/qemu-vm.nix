@@ -4,30 +4,21 @@
 { self, ... }: {
   flake.nixosModules.qemuVm = { lib, ... }: {
     imports = with self.nixosModules; [
-      systemdBoot
       qemuVmHardware
+      host
 
-      base
       kernelLockdown
       nixHardened
       networkingDefault
       sshServer
-      #metrics
-      sops
-
       cliTooling
     ];
 
-    maximizzar = {
-      cliTooling.enable = true;
-      networking.default.enable = lib.mkDefault true;
+    features = {
+      command-line.enable = true;
+      qemu-guest.enable = true;
     };
 
-    users.users.maximizzar.enable = true;
-    security.sudo.wheelNeedsPassword = false;
-
-    services = {
-      qemuGuest.enable = true;
-    };
+    maximizzar.networking.default.enable = lib.mkDefault true;
   };
 }

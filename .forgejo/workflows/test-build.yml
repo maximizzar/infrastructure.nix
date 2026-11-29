@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 maximizzar <mail@maximizzar.de>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: NixOS Checks
+
+on:
+  #push:
+  #pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: nixos
+
+    strategy:
+      fail-fast: false
+      matrix:
+        host:
+          - mip3
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Evaluate
+        run: |
+          nix eval \
+            .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel.drvPath

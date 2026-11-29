@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 maximizzar <mail@maximizzar.de>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
+{ inputs, ... }: {
   flake.nixosModules.cliTooling =
     {
       config,
@@ -11,6 +11,7 @@
     }:
     let
       cfg = config.maximizzar.cliTooling;
+      pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.system};
     in
     {
       options.maximizzar.cliTooling = {
@@ -30,7 +31,6 @@
           lib.optionals cfg.modern (
             with pkgs;
             [
-              bat
               eza
             ]
           )
@@ -38,7 +38,7 @@
             with pkgs;
             [
               delta
-              devenv
+              pkgs-unstable.devenv
               git
               just
             ]
@@ -46,10 +46,8 @@
           ++ lib.optionals cfg.sys (
             with pkgs;
             [
-              bandwhich
               btop
               curl
-              htop
               dust
               duf
               wget

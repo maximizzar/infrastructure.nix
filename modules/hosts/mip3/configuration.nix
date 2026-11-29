@@ -8,16 +8,23 @@
       host = inventory.overlay.sites.genesis.hosts.mip3;
     in
     {
-      imports = [
-        self.nixosModules.systemdBoot
+      imports = with self.nixosModules; [
+        systemdBoot
         ./_hardware-configuration.nix
 
-        self.nixosModules.kdePlasma
-        self.nixosModules.cliTooling
-        self.nixosModules.gaming
-        self.nixosModules.virtualization
-        self.nixosModules.psysonic
+        kdePlasma
+        cliTooling
+        music-production
+
+        psysonic
       ];
+
+      features = {
+        command-line.enable = true;
+        desktop.enable = true;
+        dev-tooling.enable = true;
+        gaming.enable = true;
+      };
 
       boot.initrd.luks.devices."luks-35770c58-e4d0-40c2-ac88-8586d43fb541".device =
         "/dev/disk/by-uuid/35770c58-e4d0-40c2-ac88-8586d43fb541";
@@ -44,6 +51,11 @@
       # Enable services the host runs
       services.openssh.enable = true;
 
+      musnix = {
+        kernel.realtime = false;
+        soundcardPciId = "03:00.6";
+      };
+
       # Own custom Modules
       maximizzar = {
         # Enable various cli tools
@@ -51,15 +63,6 @@
           enable = true;
           dev = true;
           sys = true;
-        };
-
-        # Enable qemu_kmv virtualization with libvirt virt-manager
-        virtualization = {
-          enable = true;
-          libvirt = {
-            enable = true;
-            useVirtmanager = true;
-          };
         };
 
         knownHosts = {
@@ -73,10 +76,7 @@
       # List packages installed in system profile.
       environment.systemPackages = with pkgs; [
         # bitwarden-desktop # currently insecure Electorn version
-        git
-        ffmpeg
 
-        home-manager
         keepassxc
         translate-shell
 

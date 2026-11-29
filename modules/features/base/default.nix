@@ -5,12 +5,18 @@
   flake.nixosModules.base =
     let
       modules = with self.nixosModules; [
+        programs
+        features
+
+        upkgs
+
+        # nix-config
         inventory
         sources
-
         nixSettings
         myLib
 
+        # Services
         metrics
       ];
     in

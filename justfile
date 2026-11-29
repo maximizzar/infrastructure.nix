@@ -50,6 +50,9 @@ update-secrets site host:
 get-agekey host:
     nix-shell -p ssh-to-age --run 'ssh-keyscan {{ host }} | ssh-to-age'
 
+test-build host:
+    nix build .#nixosConfigurations.{{ host }}.config.system.build.toplevel --no-link
+
 # Updates nvfetcheres _sources and generates a git commit with changes
 nvfetcher:
     @echo "saving current workspace state..."
