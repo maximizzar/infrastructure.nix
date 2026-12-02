@@ -98,7 +98,7 @@
             inherit (cfg) environmentFile domain;
             dnsProvider = "ionos";
             dnsResolver = "[2620:fe::fe]:53";
-            dnsPropagationCheck = false;
+            dnsAuthoritativePropagationCheck = false;
 
             extraDomainNames = [ "*.${cfg.domain}" ];
             group = config.services.nginx.group;

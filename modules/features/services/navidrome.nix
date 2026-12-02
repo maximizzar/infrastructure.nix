@@ -60,9 +60,9 @@
           navidrome = {
             inherit (cfg) enable environmentFile;
 
-            plugins = with pkgs.navidromePlugins; [
-              apple-music
-              listenbrainz-daily-playlist
+            withPlugins = p: [
+              p.apple-music
+              p.listenbrainz-daily-playlist
             ];
 
             settings = {
