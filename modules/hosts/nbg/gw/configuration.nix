@@ -175,6 +175,25 @@
               }
             ];
           };
+          factorio = {
+            localMacAddress = host.containers.factorio.MACAddress;
+            modules = [
+              {
+                networking.firewall.allowedUDPPorts = [ 34197 ];
+                services.nginx = {
+                  enable = true;
+                  streamConfig = ''
+                    server {
+                      listen [::]:34197 udp reuseport;
+
+                      proxy_timeout 60s;
+                      proxy_pass [${inventory.overlay.sites.genesis.hosts.factorio.Ipv6Address}]:34197;
+                    }
+                  '';
+                };
+              }
+            ];
+          };
         };
 
         vpn = {

@@ -22,6 +22,14 @@ in
         MACAddress = "02:37:9a:cc:7d:99";
         Ipv6Address = "fd80:3aa8:691a:fe00:37:9aff:fecc:7d99";
       };
+
+      factorio = {
+        hostName = "proxy-factorio";
+        domain = "${service_domain}";
+
+        MACAddress = "02:BD:FD:E5:AF:E4";
+        Ipv6Address = "fd80:3aa8:691a:fe00:bd:fdff:fee5:afe4";
+      };
     };
 
     network = "";
