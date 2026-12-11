@@ -35,6 +35,30 @@
         proxy
       ];
 
+      # bandaid to fix deploy errors due to missing dns resolution
+      # from missing genesis site
+      systemd.services.nginx = {
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+        serviceConfig.ExecStartPre = [
+          ""
+          "+${pkgs.writeShellScript "wait-for-auth-dns" ''
+            for i in $(seq 1 30); do
+              if ${pkgs.bind.dnsutils}/bin/nslookup auth.services.genesis.maximizzar.org >/dev/null 2>&1; then
+                echo "Remote DNS is available."
+                exit 0
+              fi
+
+              echo "Waiting for remote DNS ($i/30)..."
+              sleep 2
+            done
+
+            echo "Remote DNS did not become available."
+            exit 1
+          ''}"
+        ];
+      };
+
       environment.systemPackages = with pkgs; [
         dnsutils
       ];
