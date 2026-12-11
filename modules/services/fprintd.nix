@@ -2,8 +2,8 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  flake.nixosModules.services = {
-    services.fprintd = { config, lib, ... }: {
+  flake.nixosModules.services = { config, lib, ... }: {
+    services.fprintd = {
       enable = lib.mkDefault config.features.desktop.enable;
       tod.enable = true;
     };

@@ -6,6 +6,7 @@
     let
       modules = with self.nixosModules; [
         programs
+        services
         features
 
         upkgs

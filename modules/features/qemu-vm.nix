@@ -10,7 +10,6 @@
       kernelLockdown
       nixHardened
       networkingDefault
-      sshServer
       cliTooling
     ];
 

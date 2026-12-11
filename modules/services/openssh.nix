@@ -2,10 +2,11 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  flake.nixosModules.sshServer = { lib, ... }: {
+
+  flake.nixosModules.services = { config, lib, ... }: {
     services.openssh = {
-      enable = lib.mkDefault true;
-      openFirewall = true;
+      enable = lib.mkDefault (!config.boot.isContainer);
+      enableRecommendedAlgorithms = true;
       settings = {
         X11Forwarding = false;
         UsePAM = true;
@@ -14,8 +15,10 @@
         PrintMotd = false;
         PermitRootLogin = "no";
         PasswordAuthentication = false;
-        LogLevel = "VERBOSE";
+        LogLevel = "ERROR";
       };
+      allowSFTP = lib.mkDefault false;
+      knownHosts = [ ];
       extraConfig = ''
         MaxAuthTries 3
         MaxSessions 2
@@ -25,6 +28,7 @@
         TCPKeepAlive no
         ClientAliveCountMax 2
       '';
+      openFirewall = lib.mkDefault (!config.features.desktop.enable);
     };
 
   };

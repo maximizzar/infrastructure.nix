@@ -81,7 +81,7 @@
           #webroot = "/var/lib/acme/acme-challenge";
           listenHTTP = "[::]:80";
           group = "authelia-maximizzar.org";
-          postRun = "systemctl reload authelia-maximizzar.org";
+          postRun = "systemctl reload authelia-maximizzar.org.service";
         };
 
         services.authelia.instances."${cfg.domain}" = {
