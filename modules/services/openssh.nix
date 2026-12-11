@@ -18,7 +18,7 @@
         LogLevel = "ERROR";
       };
       allowSFTP = lib.mkDefault false;
-      knownHosts = [ ];
+      knownHosts = { };
       extraConfig = ''
         MaxAuthTries 3
         MaxSessions 2
