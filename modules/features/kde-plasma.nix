@@ -27,6 +27,11 @@
       kdeconnect.enable = true;
     };
 
+    qt = {
+      style = "breeze";
+      platformTheme = "kde";
+    };
+
     # Use k-ssh ask-pass to store ssh passphrases in keyring
     environment.sessionVariables = {
       SSH_ASKPASS = lib.mkDefault "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
