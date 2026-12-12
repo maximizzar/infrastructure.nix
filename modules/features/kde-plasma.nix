@@ -8,6 +8,8 @@
       audio
     ];
 
+    features.desktop.enable = true;
+
     # Enable networking
     networking.networkmanager.enable = lib.mkDefault true;
 
@@ -18,13 +20,6 @@
       # Enable the KDE Plasma Desktop Environment.
       displayManager.sddm.enable = true;
       desktopManager.plasma6.enable = true;
-
-      # Enable CUPS to print documents.
-      printing = {
-        enable = true;
-        drivers = with pkgs; [ gutenprint ];
-        cups-pdf.enable = true;
-      };
     };
 
     # Add Programms

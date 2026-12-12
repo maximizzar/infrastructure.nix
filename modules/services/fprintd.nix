@@ -5,7 +5,7 @@
   flake.nixosModules.services = { config, lib, ... }: {
     services.fprintd = {
       enable = lib.mkDefault config.features.desktop.enable;
-      tod.enable = true;
+      tod.enable = false;
     };
   };
 }
