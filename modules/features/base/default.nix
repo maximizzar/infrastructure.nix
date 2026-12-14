@@ -5,8 +5,9 @@
   flake.nixosModules.base =
     let
       modules = with self.nixosModules; [
-        programs
         features
+        nix
+        programs
         security
         services
 
