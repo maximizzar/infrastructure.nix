@@ -11,7 +11,7 @@
     }:
     {
       security.apparmor = {
-        enable = lib.mkDefault config.features.server.enable;
+        #enable = lib.mkDefault config.features.server.enable;
 
         includes = {
           "abstractions/base" = ''

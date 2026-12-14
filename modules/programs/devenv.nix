@@ -2,9 +2,17 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  flake.nixosModules.programs = { config, lib, ... }: {
-    programs.devenv = {
-      enable = lib.mkDefault config.features.dev-tooling.enable;
+  flake.nixosModules.programs =
+    {
+      config,
+      lib,
+      upkgs,
+      ...
+    }:
+    {
+      programs.devenv = {
+        enable = lib.mkDefault config.features.dev-tooling.enable;
+        package = upkgs.devenv;
+      };
     };
-  };
 }
