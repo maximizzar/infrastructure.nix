@@ -2,8 +2,8 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  flake.nixosModules.services = {
-    services.jellyfin = { config, lib, ... }: {
+  flake.nixosModules.services = { config, lib, ... }: {
+    services.jellyfin = {
       forceEncodingConfig = true;
 
       hardwareAcceleration = {
