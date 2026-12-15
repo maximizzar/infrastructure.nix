@@ -6,7 +6,11 @@
     users.users.maximizzar = {
       enable = lib.mkDefault false;
       description = "Maximilian";
-      extraGroups = [ "wheel" ] ++ lib.optional config.musnix.enable "audio";
+      extraGroups = [
+        "wheel"
+        "dialout"
+      ]
+      ++ lib.optional config.musnix.enable "audio";
       isNormalUser = true;
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDgHDCy2Ba2v4p71bY5pFr3YcYEbZi2ND9IMPrYMCgsc maximizzar@workstation"
