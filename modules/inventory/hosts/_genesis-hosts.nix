@@ -56,9 +56,17 @@ in
     domain = service_domain;
 
     MACAddress = "02:4d:b1:4b:74:4a";
-    Ipv4Address = "";
     Ipv6Address = "fd80:3aa8:691a:ff02:4d:b1ff:fe4b:744a";
 
+    network = "srv";
+  };
+
+  cloud = {
+    hostName = "cloud";
+    domain = service_domain;
+
+    MACAddress = "02:d6:32:bf:cc:eb";
+    Ipv6Address = "fd80:3aa8:691a:ff02:d6:32ff:febf:cceb";
     network = "srv";
   };
 
@@ -67,7 +75,6 @@ in
     domain = service_domain;
 
     MACAddress = "02:b6:8f:5c:60:a8";
-    Ipv4Address = "";
     Ipv6Address = "fd80:3aa8:691a:ff01:b6:8fff:fe5c:60a8";
 
     network = "dmz";

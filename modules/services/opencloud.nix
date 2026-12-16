@@ -2,8 +2,10 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  flake.nixosModules.services = { inventory, ... }: {
+  flake.nixosModules.services = { inventory, pkgs, ... }: {
     services.opencloud = {
+      environment.PROXY_TLS = "false";
+      package = pkgs.opencloud;
       settings = {
         proxy = {
           auto_provision_accounts = true;
