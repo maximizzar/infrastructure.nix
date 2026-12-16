@@ -12,7 +12,10 @@
       host = inventory.overlay.sites.genesis.hosts.cloud;
     in
     {
-      imports = with self.nixosModules; [ qemuVm ];
+      imports = with self.nixosModules; [
+        qemuVm
+        webServer
+      ];
 
       networking = {
         inherit (host) hostName domain;

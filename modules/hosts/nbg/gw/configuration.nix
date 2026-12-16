@@ -346,6 +346,14 @@
               };
             };
 
+            cloud = {
+              enable = true;
+              backend = {
+                domain = services_domain;
+                port = 443;
+              };
+            };
+
           };
         };
 

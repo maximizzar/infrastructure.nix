@@ -6,5 +6,6 @@
     ./forgejo.nix
     ./grafana.nix
     ./mealie.nix
+    ./opencloud.nix
   ];
 }

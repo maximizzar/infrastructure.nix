@@ -14,6 +14,7 @@ keys:
 
   - &navidrome age1l8lnc6slgm590pce6lwxgwl49wjgw52hg6gwzcltfpd3wrmcrqnq2s326w
   - &mealie age16yp0dpsl0sj0zysu3xrgpg4fr092t466lmrjdudy2fhmlst79esqtd5awm
+  - &cloud age197f0t5ej3rajq3weg0deaxjdp7t5qcq6wlx344r94lk8uppgdvlsz3ltcy
 
 creation_rules:
   # site (nbg)
@@ -53,7 +54,7 @@ creation_rules:
       - *workstation
       - *navidrome
 
-  - path_regex: hosts/mealie/secrets\.yaml$
+  - path_regex: hosts/genesis/cloud/secrets\.yaml$
     age:
       - *workstation
-      - *mealie
+      - *cloud
