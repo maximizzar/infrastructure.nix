@@ -26,6 +26,12 @@
         };
       };
 
+      fileSystems."${config.services.opencloud.stateDir}" = {
+        device = "cloud";
+        fsType = "virtiofs";
+        options = [ "nofail" ];
+      };
+
       # ACME
       security.acme.certs.${config.networking.fqdn} = {
         domain = config.networking.fqdn;
