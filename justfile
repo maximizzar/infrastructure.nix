@@ -34,7 +34,7 @@ deploy-local flake:
 
 # Use deploy-rs to deploy a group of hosts
 deploy-group group:
-    deploy . --log-dir ./logs --skip-checks --groups {{ group }} --fast-connection true
+    deploy . --log-dir ./logs --skip-checks --groups {{ group }} --fast-connection true -- --show-trace
 
 generate-client-secret:
     authelia crypto hash generate pbkdf2 --variant sha512 --random --random.length 48 --random.charset alphanumeric
