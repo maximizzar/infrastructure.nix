@@ -5,6 +5,7 @@ let
   inventory = {
     overlay = import ./_overlay.nix;
     transit = import ./_transit.nix;
+    services = import ./_services.nix;
   };
 in
 {
