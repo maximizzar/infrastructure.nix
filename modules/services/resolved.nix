@@ -2,9 +2,9 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  flake.nixosModules.services = { config, lib, ... }: {
+  flake.nixosModules.services = { config, ... }: {
     services.resolved = {
-      enable = lib.mkDefault ((!config.services.bind.enable) && (!config.services.pdns-recursor.enable));
+      enable = (!config.services.bind.enable) && (!config.services.pdns-recursor.enable);
     };
   };
 }
