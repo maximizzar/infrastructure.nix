@@ -13,12 +13,13 @@
       services.printing =
         let
           server = config.features.server.enable;
+          desktop = config.features.desktop.enable;
         in
         {
-          enable = lib.mkDefault config.features.desktop.enable;
+          enable = lib.mkDefault desktop;
           drivers = with pkgs; [ gutenprint ];
           tempDir = lib.mkDefault "/tmp/cups";
-          cups-pdf.enable = lib.mkDefault true;
+          cups-pdf.enable = lib.mkDefault desktop;
           logLevel = lib.mkDefault "error";
           openFirewall = lib.mkDefault server;
           defaultShared = lib.mkDefault server;
