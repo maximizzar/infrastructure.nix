@@ -7,7 +7,6 @@
       acceptTerms = true;
       defaults = {
         dnsAuthoritativePropagationCheck = false;
-        dnsProvider = "ionos";
         dnsResolver = "[2620:fe::fe]:53";
         email = "mail@maximizzar.de";
         enableDebugLogs = false;
@@ -16,7 +15,6 @@
 
         # set acme.<name>.webroot = null; to use other challenge types
         webroot = "/var/lib/acme/acme-challenge";
-
       };
     };
   };

@@ -105,6 +105,7 @@
 
             email = "mail@maximizzar.de";
             server = "https://acme-v02.api.letsencrypt.org/directory";
+            webroot = null;
           };
 
           services.nginx.upstreams = lib.mapAttrs' (

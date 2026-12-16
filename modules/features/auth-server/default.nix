@@ -78,7 +78,7 @@
 
         security.acme.certs."${cfg.fqdn}" = {
           domain = cfg.fqdn;
-          #webroot = "/var/lib/acme/acme-challenge";
+          webroot = null;
           listenHTTP = "[::]:80";
           group = "authelia-maximizzar.org";
           postRun = "systemctl reload authelia-maximizzar.org.service";
