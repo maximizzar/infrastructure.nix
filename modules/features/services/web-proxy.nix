@@ -64,6 +64,12 @@
                       description = "Domain of the backend.";
                     };
 
+                    path = lib.mkOption {
+                      type = lib.types.str;
+                      default = "";
+                      description = "Path-prefix of the backend.";
+                    };
+
                     port = lib.mkOption {
                       type = lib.types.port;
                       default = 443;
@@ -129,7 +135,7 @@
                 quic = true;
                 http3_hq = true;
 
-                locations."/".proxyPass = "https://${name}-backend";
+                locations."/".proxyPass = "https://${name}-backend/${host.backend.path}";
               } host.extra
             )
           ) active;

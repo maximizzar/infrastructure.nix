@@ -1,12 +1,11 @@
 # SPDX-FileCopyrightText: 2026 maximizzar <mail@maximizzar.de>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-{ config, ... }:
 let
-  cfg = config.maximizzar.authServer;
+  domain = "maximizzar.org";
 in
 {
-  services.authelia.instances."${cfg.domain}" = {
+  services.authelia.instances."${domain}" = {
     settings.identity_providers.oidc.clients = [
       {
         client_id = "forgejo";
@@ -16,7 +15,7 @@ in
         authorization_policy = "two_factor";
         require_pkce = true;
         pkce_challenge_method = "S256";
-        redirect_uris = [ "https://forgejo.${cfg.domain}/user/oauth2/authelia/callback" ];
+        redirect_uris = [ "https://forgejo.${domain}/user/oauth2/authelia/callback" ];
         scopes = [
           "openid"
           "email"

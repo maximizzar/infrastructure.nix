@@ -1,12 +1,11 @@
 # SPDX-FileCopyrightText: 2026 maximizzar <mail@maximizzar.de>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-{ config, ... }:
 let
-  cfg = config.maximizzar.authServer;
+  domain = "maximizzar.org";
 in
 {
-  services.authelia.instances."${cfg.domain}" = {
+  services.authelia.instances."${domain}" = {
     settings.identity_providers.oidc = {
       clients = [
         {
@@ -18,7 +17,7 @@ in
           authorization_policy = "two_factor";
           require_pkce = true;
           pkce_challenge_method = "S256";
-          redirect_uris = [ "https://grafana.${cfg.domain}/login/generic_oauth" ];
+          redirect_uris = [ "https://grafana.${domain}/login/generic_oauth" ];
           scopes = [
             "openid"
             "email"

@@ -11,8 +11,6 @@
       imports = with self.nixosModules; [
         qemuVm
         mediaSecrets
-
-        ./_navidrome.nix
       ];
 
       fileSystems."/media/music" = {
@@ -34,11 +32,31 @@
       };
 
       services = {
+        navidrome = {
+          enable = true;
+          environmentFile = config.sops.secrets.navidrome_env.path;
+        };
+
         nginx = {
           enable = true;
+          serverNamesHashBucketSize = 256;
           virtualHosts."${config.networking.hostName}" = {
-            locations."/metrics/navidrome" = {
-              proxyPass = "http://unix:/run/navidrome/navidrome.sock:/metrics";
+
+            locations = {
+              "/navidrome".proxyPass = "http://unix:/run/navidrome/navidrome.sock:/";
+
+              # Block access to /metics on navidrome vhost.
+              # Use the main vhost, so we can reuse the nginx exporter config logic.
+              "/navidrome/metrics" = {
+                extraConfig = ''
+                  deny all;
+                '';
+              };
+
+              "/metrics/navidrome" = {
+                proxyPass = "http://unix:/run/navidrome/navidrome.sock:/metrics";
+              };
+
             };
           };
         };
@@ -47,6 +65,13 @@
           node.enable = true;
         };
       };
+
+      # Ensure UNIX socket read can work
+
+      # Add navidrome group to NGINX groups
+      users.users.nginx.extraGroups = [
+        config.services.navidrome.group
+      ];
 
       # This is needed for nginx to be able to read other processes
       # directories in `/run`. Else it will fail with (13: Permission denied)

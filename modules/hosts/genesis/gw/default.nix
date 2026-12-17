@@ -10,7 +10,6 @@
 let
   site = "genesis";
   service_types = [
-    "dns"
     "proxy"
   ];
   host = inventory.overlay.sites.genesis.hosts.gw;

@@ -36,17 +36,6 @@
 
       # Own custom Modules
       maximizzar = {
-        # Enable various cli tools
-        cliTooling = {
-          enable = true;
-        };
-
-        knownHosts = {
-          gitRemotes.enable = true;
-          guests.enable = true;
-          machines.enable = true;
-        };
-
         vpn = {
           enable = true;
           openFirewall = true;
@@ -99,10 +88,7 @@
 
             forgejo = {
               enable = true;
-              backend = {
-                domain = services_domain;
-                port = 443;
-              };
+              backend.domain = services_domain;
             };
 
             grafana = {
@@ -113,25 +99,22 @@
             navidrome = {
               enable = true;
               backend = {
-                domain = services_domain;
-                port = 443;
+                domain = "media." + services_domain;
+                path = "navidrome";
               };
             };
 
             prometheus = {
-              enable = false;
+              enable = true;
               backend = {
-                domain = services_domain;
-                port = 443;
+                domain = "monitoring." + services_domain;
+                path = "prometheus";
               };
             };
 
             cloud = {
               enable = true;
-              backend = {
-                domain = services_domain;
-                port = 443;
-              };
+              backend.domain = services_domain;
             };
 
           };

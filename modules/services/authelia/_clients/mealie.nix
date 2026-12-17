@@ -1,12 +1,11 @@
 # SPDX-FileCopyrightText: 2026 maximizzar <mail@maximizzar.de>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-{ config, ... }:
 let
-  cfg = config.maximizzar.authServer;
+  domain = "maximizzar.org";
 in
 {
-  services.authelia.instances."${cfg.domain}" = {
+  services.authelia.instances."${domain}" = {
     settings.identity_providers.oidc.clients = [
       {
         client_id = "mealie";
@@ -16,7 +15,7 @@ in
         authorization_policy = "two_factor";
         require_pkce = true;
         pkce_challenge_method = "S256";
-        redirect_uris = [ "https://mealie.${cfg.domain}/login" ];
+        redirect_uris = [ "https://mealie.${domain}/login" ];
         scopes = [
           "openid"
           "email"

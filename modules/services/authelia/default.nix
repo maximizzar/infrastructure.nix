@@ -2,7 +2,8 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  flake.nixosModules.authServer =
+
+  flake.nixosModules.services =
     { config, lib, ... }:
     let
       domain = "maximizzar.org";
@@ -31,7 +32,6 @@
           telemetry.metrics.enabled = true;
           theme = "grey";
 
-          # TODO: authentication_backend.file.path = cfg.usersDatabase;
           storage.local.path = "/var/lib/authelia-${domain}/db.sqlite3";
           notifier.filesystem.filename = "/var/lib/authelia-${domain}/notification.txt";
 

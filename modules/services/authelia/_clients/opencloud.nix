@@ -1,12 +1,11 @@
 # SPDX-FileCopyrightText: 2026 maximizzar <mail@maximizzar.de>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-{ config, ... }:
 let
-  cfg = config.maximizzar.authServer;
+  domain = "maximizzar.org";
 in
 {
-  services.authelia.instances."${cfg.domain}" = {
+  services.authelia.instances."${domain}" = {
     settings.identity_providers.oidc = {
       claims_policies.opencloud = {
         id_token = [
@@ -25,7 +24,7 @@ in
           "introspection"
           "userinfo"
         ];
-        allowed_origins = [ "https://cloud.maximizzar.org" ];
+        allowed_origins = [ "https://cloud.${domain}" ];
         allowed_origins_from_client_redirect_uris = true;
       };
 
@@ -46,9 +45,9 @@ in
             "email"
           ];
           redirect_uris = [
-            "https://cloud.maximizzar.org/"
-            "https://cloud.maximizzar.org/oidc-callback.html"
-            "https://cloud.maximizzar.org/oidc-silent-redirect.html"
+            "https://cloud.${domain}/"
+            "https://cloud.${domain}/oidc-callback.html"
+            "https://cloud.${domain}/oidc-silent-redirect.html"
           ];
           response_types = [ "code" ];
           grant_types = [
@@ -98,6 +97,7 @@ in
           pkce_challenge_method = "S256";
           redirect_uris = [
             "http://127.0.0.1"
+            "http://[::1]"
             "http://localhost"
           ];
           scopes = [

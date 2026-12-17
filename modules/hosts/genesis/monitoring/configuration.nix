@@ -17,9 +17,6 @@
 
         webServer
       ];
-
-      grafana_domain = "grafana." + host.hostName + "." + host.domain;
-      prometheus_domain = "prometheus." + host.hostName + "." + host.domain;
       dashboards = {
         node-exporter = {
           id = 1860;
@@ -54,19 +51,6 @@
         };
       };
 
-      security.acme.certs = {
-        "${grafana_domain}" = {
-          domain = grafana_domain;
-          webroot = "/var/lib/acme/acme-challenge";
-          postRun = "systemctl reload nginx";
-        };
-        "${prometheus_domain}" = {
-          domain = prometheus_domain;
-          webroot = "/var/lib/acme/acme-challenge";
-          postRun = "systemctl reload nginx";
-        };
-      };
-
       users.users."${config.services.nginx.user}".extraGroups = [
         "grafana"
       ];
@@ -89,51 +73,19 @@
 
         nginx = {
           serverNamesHashBucketSize = 256;
-          virtualHosts."${grafana_domain}" = {
-            serverName = grafana_domain;
-
-            sslCertificate = "/var/lib/acme/${grafana_domain}/fullchain.pem";
-            sslCertificateKey = "/var/lib/acme/${grafana_domain}/key.pem";
-            sslTrustedCertificate = "/var/lib/acme/${grafana_domain}/chain.pem";
-
-            forceSSL = true;
-            kTLS = true;
-            enableACME = true;
-
-            quic = true;
-            extraConfig = ''
-              add_header Alt-Svc 'h3=":443"; ma=86400' always;
-            '';
+          virtualHosts."${config.networking.hostName}" = {
 
             locations."/" = {
               proxyPass = "http://unix:${config.services.grafana.settings.server.socket}";
               proxyWebsockets = true;
             };
 
+            locations."/prometheus" = {
+              proxyPass = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
+              proxyWebsockets = true;
+            };
+
           };
-        };
-
-        nginx.virtualHosts."${prometheus_domain}" = {
-          serverName = prometheus_domain;
-
-          sslCertificate = "/var/lib/acme/${prometheus_domain}/fullchain.pem";
-          sslCertificateKey = "/var/lib/acme/${prometheus_domain}/key.pem";
-          sslTrustedCertificate = "/var/lib/acme/${prometheus_domain}/chain.pem";
-
-          forceSSL = true;
-          kTLS = true;
-          enableACME = true;
-
-          quic = true;
-          extraConfig = ''
-            add_header Alt-Svc 'h3=":443"; ma=86400' always;
-          '';
-
-          locations."/" = {
-            proxyPass = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
-            proxyWebsockets = true;
-          };
-
         };
 
         grafana = {
