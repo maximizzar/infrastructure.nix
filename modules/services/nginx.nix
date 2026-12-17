@@ -69,6 +69,7 @@
                 );
             in
             mkMetricsLocations [
+              "navidrome"
               "node"
               "nginx"
             ];

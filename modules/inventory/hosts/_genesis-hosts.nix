@@ -110,8 +110,8 @@ in
     network = "runner";
   };
 
-  navidrome = {
-    hostName = "navidrome";
+  media = {
+    hostName = "media";
     domain = service_domain;
 
     MACAddress = "02:9d:b3:6c:ef:e1";

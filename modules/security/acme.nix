@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  flake.nixosModules.security = {
+  flake.nixosModules.security = { config, lib, ... }: {
     security.acme = {
       acceptTerms = true;
       defaults = {
@@ -16,6 +16,14 @@
         # set acme.<name>.webroot = null; to use other challenge types
         webroot = "/var/lib/acme/acme-challenge";
       };
+
+      certs = lib.mkIf (!config.boot.isContainer) {
+        "${config.networking.fqdn}" = {
+          domain = config.networking.fqdn;
+          webroot = "/var/lib/acme/acme-challenge";
+        };
+      };
+
     };
   };
 }

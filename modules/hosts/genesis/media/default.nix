@@ -12,7 +12,7 @@ let
   service_types = [
     "media"
   ];
-  host = inventory.overlay.sites.genesis.hosts.navidrome;
+  host = inventory.overlay.sites.genesis.hosts.media;
 in
 {
   flake.nixosConfigurations."${host.hostName}" = inputs.nixpkgs.lib.nixosSystem {

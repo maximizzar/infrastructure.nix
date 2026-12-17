@@ -32,13 +32,6 @@
         options = [ "nofail" ];
       };
 
-      # ACME
-      security.acme.certs.${config.networking.fqdn} = {
-        domain = config.networking.fqdn;
-        webroot = "/var/lib/acme/acme-challenge";
-        postRun = "systemctl reload nginx";
-      };
-
       services = {
         # VHost configuration
         nginx = {
