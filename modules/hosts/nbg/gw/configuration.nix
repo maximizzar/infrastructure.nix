@@ -217,10 +217,6 @@
           machines.enable = true;
         };
 
-        metrics = {
-          enable = true;
-        };
-
         containers = {
           pforgejo = {
             localMacAddress = host.containers.pforgejo.MACAddress;

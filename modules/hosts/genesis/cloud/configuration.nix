@@ -40,28 +40,24 @@
       };
 
       services = {
-        opencloud.enable = true;
         # VHost configuration
-        nginx.virtualHosts."cloud" = {
-          serverName = config.networking.fqdn;
-
-          sslCertificate = "/var/lib/acme/${config.networking.fqdn}/fullchain.pem";
-          sslCertificateKey = "/var/lib/acme/${config.networking.fqdn}/key.pem";
-          sslTrustedCertificate = "/var/lib/acme/${config.networking.fqdn}/chain.pem";
-
-          forceSSL = true;
-          kTLS = true;
-          enableACME = true;
-
-          quic = true;
-          extraConfig = ''
-            add_header Alt-Svc 'h3=":443"; ma=86400' always;
-          '';
-
-          locations."/".proxyPass =
-            "http://${config.services.opencloud.address}:${toString config.services.opencloud.port}";
+        nginx = {
+          # proxyTimeout = "3600s";
+          virtualHosts."${config.networking.hostName}" = {
+            locations."/" = {
+              proxyPass = "http://${config.services.opencloud.address}:${toString config.services.opencloud.port}";
+              extraConfig = ''
+                client_max_body_size 0;
+                proxy_request_buffering off;
+                proxy_buffering off;
+              '';
+            };
+          };
         };
-
+        opencloud.enable = true;
+        prometheus.exporters = {
+          node.enable = true;
+        };
       };
 
       # Own custom Modules

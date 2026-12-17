@@ -18,9 +18,6 @@
         sources
         nixSettings
         myLib
-
-        # Services
-        metrics
       ];
     in
     {

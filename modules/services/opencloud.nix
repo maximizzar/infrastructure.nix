@@ -37,7 +37,8 @@
         PROXY_ROLE_ASSIGNMENT_DRIVER = "oidc";
         GRAPH_ASSIGN_DEFAULT_USER_ROLE = "false";
       };
-      package = pkgs.opencloud-production;
+      # package = pkgs.opencloud-production;
+      package = pkgs.opencloud;
       settings = {
 
         proxy = {
