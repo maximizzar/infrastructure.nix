@@ -5,6 +5,7 @@
   flake.nixosModules.authConfiguration =
     {
       config,
+      lib,
       ...
     }:
     let
@@ -28,6 +29,14 @@
           enable = true;
 
         };
+      };
+
+      security.acme.certs."${config.networking.fqdn}" = {
+        domain = config.networking.fqdn;
+        webroot = lib.mkForce null;
+        listenHTTP = "[::]:80";
+        group = "authelia-maximizzar.org";
+        postRun = "systemctl reload authelia-maximizzar.org.service";
       };
 
       # Own custom Modules
