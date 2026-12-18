@@ -10,7 +10,7 @@
   immich = rec {
     domain = "immich.maximizzar.org";
     externalDomain = "https://${domain}";
-    port = 443;
+    port = 8443;
   };
   navidrome = rec {
     domain = "navidrome.maximizzar.org";

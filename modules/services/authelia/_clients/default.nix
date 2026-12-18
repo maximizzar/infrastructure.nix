@@ -5,6 +5,7 @@
   imports = [
     ./forgejo.nix
     ./grafana.nix
+    ./immich.nix
     ./mealie.nix
     ./opencloud.nix
   ];

@@ -17,6 +17,7 @@
     in
     {
       services.nginx = {
+        clientMaxBodySize = "100m";
         commonHttpConfig = ''
           set_real_ip_from ${gw.bridges.exec.Ipv6Address};
           set_real_ip_from ${gw.bridges.dmz.Ipv6Address};
@@ -50,8 +51,6 @@
             add_header Alt-Svc 'h3=":443"; ma=86400' always;
           '';
 
-          #locations."/".proxyWebsockets = true;
-
           # rules for /merics/ endpoints
           locations =
             let
@@ -74,7 +73,10 @@
               "navidrome"
               "node"
               "nginx"
-            ];
+            ]
+            // {
+              "/".proxyWebsockets = true;
+            };
         };
       };
 

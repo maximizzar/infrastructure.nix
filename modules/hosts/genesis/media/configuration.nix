@@ -13,7 +13,8 @@
         mediaSecrets
       ];
 
-      fileSystems."/media/music" = {
+      # VirtioFS for navidrome
+      fileSystems."${config.services.navidrome.settings.MusicFolder}" = {
         device = "music";
         fsType = "virtiofs";
         options = [
@@ -22,12 +23,23 @@
         ];
       };
 
+      # VirtioFS for immich
+      fileSystems."${config.services.immich.mediaLocation}" = {
+        device = "immich";
+        fsType = "virtiofs";
+        options = [ "nofail" ];
+      };
+
       networking = {
         inherit (host) hostName domain;
         nftables.enable = true;
         firewall = {
-          enable = true;
-
+          allowedTCPPorts = [
+            inventory.services.immich.port
+          ];
+          allowedUDPPorts = [
+            inventory.services.immich.port
+          ];
         };
       };
 
@@ -36,14 +48,19 @@
           enable = true;
           environmentFile = config.sops.secrets.navidrome_env.path;
         };
+        immich.enable = true;
 
         nginx = {
           enable = true;
           serverNamesHashBucketSize = 256;
+          # navidrome vHost
           virtualHosts."${config.networking.hostName}" = {
 
             locations = {
-              "/navidrome".proxyPass = "http://unix:/run/navidrome/navidrome.sock:/";
+              "/navidrome" = {
+                proxyPass = "http://unix:/run/navidrome/navidrome.sock:/";
+                proxyWebsockets = true;
+              };
 
               # Block access to /metics on navidrome vhost.
               # Use the main vhost, so we can reuse the nginx exporter config logic.
@@ -59,6 +76,37 @@
 
             };
           };
+
+          # immich vHost
+          virtualHosts."${config.networking.hostName}-immich" = {
+            serverName = config.networking.fqdn;
+            listen = [
+              {
+                addr = "[::]";
+                port = inventory.services.immich.port;
+                ssl = true;
+              }
+            ];
+
+            sslCertificate = "/var/lib/acme/${config.networking.fqdn}/fullchain.pem";
+            sslCertificateKey = "/var/lib/acme/${config.networking.fqdn}/key.pem";
+            sslTrustedCertificate = "/var/lib/acme/${config.networking.fqdn}/chain.pem";
+
+            forceSSL = true;
+            kTLS = true;
+            enableACME = true;
+
+            quic = true;
+            extraConfig = ''
+              add_header Alt-Svc 'h3=":443"; ma=86400' always;
+            '';
+            locations."/" = {
+              proxyPass = "http://${config.services.immich.host}:${toString config.services.immich.port}";
+              proxyWebsockets = true;
+            };
+
+          };
+
         };
 
         prometheus.exporters = {

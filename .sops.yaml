@@ -12,7 +12,7 @@ keys:
   - &forgejo age1ckewh7qqxhmdknr7ctm5t3tmcjv996mhkwh3x5vq6vn66yqkn36q4ksjc4
   - &runner age13c5spyg0exmdf40qsnxhevefl8atse78yacdta4r5067a3m5su6su44x9r
 
-  - &navidrome age1l8lnc6slgm590pce6lwxgwl49wjgw52hg6gwzcltfpd3wrmcrqnq2s326w
+  - &media age1l8lnc6slgm590pce6lwxgwl49wjgw52hg6gwzcltfpd3wrmcrqnq2s326w
   - &mealie age16yp0dpsl0sj0zysu3xrgpg4fr092t466lmrjdudy2fhmlst79esqtd5awm
   - &cloud age197f0t5ej3rajq3weg0deaxjdp7t5qcq6wlx344r94lk8uppgdvlsz3ltcy
 
@@ -49,10 +49,10 @@ creation_rules:
       - *workstation
       - *runner
 
-  - path_regex: modules/hosts/genesis/navidrome/secrets\.yaml$
+  - path_regex: modules/hosts/genesis/media/secrets\.yaml$
     age:
       - *workstation
-      - *navidrome
+      - *media
 
   - path_regex: hosts/genesis/cloud/secrets\.yaml$
     age:

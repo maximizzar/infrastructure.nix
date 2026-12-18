@@ -63,6 +63,7 @@
             };
           };
           grafana.AAAA = [ hosts.gw.Ipv6Address ];
+          immich.AAAA = [ hosts.gw.Ipv6Address ];
           prometheus.AAAA = [ hosts.gw.Ipv6Address ];
           navidrome.AAAA = [ hosts.gw.Ipv6Address ];
         }

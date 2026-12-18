@@ -6,9 +6,8 @@
     services.immich = {
       accelerationDevices = null;
       # Immich external DB is a pain in the ass.
-      settings = {
-        server.externalDomain = inventory.services.immich.externalDomain;
-      };
+      settings = null;
+      #server.externalDomain = inventory.services.immich.externalDomain;
 
     };
   };

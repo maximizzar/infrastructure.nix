@@ -120,6 +120,14 @@
               backend.domain = services_domain;
             };
 
+            immich = {
+              enable = true;
+              backend = {
+                domain = "media." + services_domain;
+                port = inventory.services.immich.port;
+              };
+            };
+
           };
         };
 

@@ -135,7 +135,10 @@
                 quic = true;
                 http3_hq = true;
 
-                locations."/".proxyPass = "https://${name}-backend/${host.backend.path}";
+                locations."/" = {
+                  proxyPass = "https://${name}-backend/${host.backend.path}";
+                  proxyWebsockets = true;
+                };
               } host.extra
             )
           ) active;
