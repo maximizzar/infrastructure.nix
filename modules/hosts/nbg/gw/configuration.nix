@@ -325,7 +325,7 @@
               enable = true;
               backend = {
                 domain = "monitoring." + services_domain;
-                port = config.services.grafana.settings.server.http_port;
+                port = inventory.services.grafana.port;
               };
             };
 
@@ -351,7 +351,7 @@
         networking.default = {
           enable = true;
           Interface = upstream_dummy;
-          MACAddress = host.MACAddress;
+          inherit (host) MACAddress;
         };
       };
     };
