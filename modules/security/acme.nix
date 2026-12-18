@@ -17,7 +17,7 @@
         webroot = "/var/lib/acme/acme-challenge";
       };
 
-      certs = lib.mkIf (!config.boot.isContainer) {
+      certs = lib.mkIf config.features.server.enable {
         "${config.networking.fqdn}" = {
           domain = config.networking.fqdn;
           webroot = "/var/lib/acme/acme-challenge";

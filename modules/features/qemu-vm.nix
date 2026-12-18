@@ -16,6 +16,7 @@
     features = {
       command-line.enable = true;
       qemu-guest.enable = true;
+      server.enable = true;
     };
 
     maximizzar.networking.default.enable = lib.mkDefault true;
