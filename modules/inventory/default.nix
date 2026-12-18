@@ -13,7 +13,7 @@ in
   _module.args.inventory = inventory;
 
   # NixOS
-  flake.nixosModules.inventory = { ... }: {
+  flake.nixosModules.inventory = {
     _module.args.inventory = inventory;
   };
 }

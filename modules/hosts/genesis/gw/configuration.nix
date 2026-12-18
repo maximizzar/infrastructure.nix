@@ -93,7 +93,10 @@
 
             grafana = {
               enable = true;
-              backend.domain = "monitoring." + services_domain;
+              backend = {
+                domain = "monitoring." + services_domain;
+                port = inventory.services.grafana.port;
+              };
             };
 
             navidrome = {
@@ -108,7 +111,7 @@
               enable = true;
               backend = {
                 domain = "monitoring." + services_domain;
-                path = "prometheus";
+                port = inventory.services.prometheus.port;
               };
             };
 

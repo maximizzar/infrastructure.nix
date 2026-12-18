@@ -2,16 +2,29 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
+  grafana = rec {
+    domain = "grafana.maximizzar.org";
+    root_url = "https://${domain}";
+    port = 3000;
+  };
   immich = rec {
     domain = "immich.maximizzar.org";
     externalDomain = "https://${domain}";
+    port = 443;
   };
   navidrome = rec {
     domain = "navidrome.maximizzar.org";
     BaseUrl = "https://${domain}";
+    port = 443;
   };
   opencloud = rec {
     domain = "cloud.maximizzar.org";
     url = "https://${domain}";
+    port = 443;
+  };
+  prometheus = rec {
+    domain = "prometheus.maximizzar.org";
+    webExternalUrl = "https://${domain}";
+    port = 9443;
   };
 }

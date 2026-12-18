@@ -7,10 +7,11 @@
       environment = {
         OC_LOG_LEVEL = "error";
         PROXY_TLS = "false";
+        SSE_KEEPALIVE_INTERVAL = "25s";
 
+        # oauth
         OC_OIDC_ISSUER = "https://auth.maximizzar.org";
 
-        #PROXY_OIDC_ACCESS_TOKEN_VERIFY_METHOD = "jwt";
         PROXY_OIDC_ACCESS_TOKEN_VERIFY_METHOD = "none";
         PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM = "groups";
         PROXY_USER_OIDC_CLAIM = "preferred_username";

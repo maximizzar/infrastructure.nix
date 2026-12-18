@@ -17,37 +17,21 @@
 
         webServer
       ];
-      dashboards = {
-        node-exporter = {
-          id = 1860;
-          revision = 45;
-          hash = "sha256-GExrdAnzBtp1Ul13cvcZRbEM6iOtFrXXjEaY6g6lGYY=";
-        };
-
-        prometheus = {
-          id = 3662;
-          revision = 2;
-          hash = "sha256-+nsi8/dYNvGVGV+ftfO1gSAQbO5GpZwW480T5mHMM4Q=";
-        };
-
-        fritz-exporter = {
-          id = 17751;
-          revision = 1;
-          hash = "sha256-foc00LtcBTXOzvwyddJO0QJkCP82bUXa5iMuQmHqKcg=";
-        };
-      };
-
-      exporters = config.services.prometheus.exporters;
     in
     {
       imports = modules;
-
       networking = {
         inherit (host) hostName domain;
         nftables.enable = true;
         firewall = {
-          enable = true;
-
+          allowedTCPPorts = [
+            inventory.services.grafana.port
+            inventory.services.prometheus.port
+          ];
+          allowedUDPPorts = [
+            inventory.services.grafana.port
+            inventory.services.prometheus.port
+          ];
         };
       };
 
@@ -71,16 +55,66 @@
           ];
         };
 
+        grafana.enable = true;
+        prometheus.enable = true;
+
         nginx = {
           serverNamesHashBucketSize = 256;
-          virtualHosts."${config.networking.hostName}" = {
+
+          # Grafana vHost
+          virtualHosts."${config.networking.hostName}-grafana" = {
+            serverName = config.networking.fqdn;
+            listen = [
+              {
+                addr = "[::]";
+                port = inventory.services.grafana.port;
+                ssl = true;
+              }
+            ];
+
+            sslCertificate = "/var/lib/acme/${config.networking.fqdn}/fullchain.pem";
+            sslCertificateKey = "/var/lib/acme/${config.networking.fqdn}/key.pem";
+            sslTrustedCertificate = "/var/lib/acme/${config.networking.fqdn}/chain.pem";
+
+            forceSSL = true;
+            kTLS = true;
+            enableACME = true;
+
+            quic = true;
+            extraConfig = ''
+              add_header Alt-Svc 'h3=":443"; ma=86400' always;
+            '';
 
             locations."/" = {
               proxyPass = "http://unix:${config.services.grafana.settings.server.socket}";
               proxyWebsockets = true;
             };
+          };
 
-            locations."/prometheus" = {
+          # Prometheus vHost
+          virtualHosts."${config.networking.hostName}-prometheus" = {
+            serverName = config.networking.fqdn;
+            listen = [
+              {
+                addr = "[::]";
+                port = inventory.services.prometheus.port;
+                ssl = true;
+              }
+            ];
+
+            sslCertificate = "/var/lib/acme/${config.networking.fqdn}/fullchain.pem";
+            sslCertificateKey = "/var/lib/acme/${config.networking.fqdn}/key.pem";
+            sslTrustedCertificate = "/var/lib/acme/${config.networking.fqdn}/chain.pem";
+
+            forceSSL = true;
+            kTLS = true;
+            enableACME = true;
+
+            quic = true;
+            extraConfig = ''
+              add_header Alt-Svc 'h3=":443"; ma=86400' always;
+            '';
+            locations."/" = {
               proxyPass = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
               proxyWebsockets = true;
             };
@@ -88,182 +122,41 @@
           };
         };
 
-        grafana = {
-          enable = true;
-          provision = {
-            enable = config.grafana.enable;
-            datasources.settings = {
-              prune = true;
-              datasources = [
+        prometheus.exporters = {
+          fritz = {
+            enable = true;
+            settings = {
+              devices = [
                 {
-                  name = "Prometheus";
-                  uid = "prometheus";
-                  type = "prometheus";
-                  url = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
-                  isDefault = true;
-                  editable = false;
+                  name = "Fritz!Box 7530 AX";
+                  hostname = "[64:ff9b::192.168.178.1]";
+                  username = "prometheus";
+                  password_file = myLib.getSecretPath "prometheus/exporters/fritz";
+                  host_info = true;
                 }
               ];
+              log_level = "WARNING";
             };
-            dashboards.settings.providers = [
-              {
-                name = "NixOS Dashboards";
-                type = "file";
-                disableDeletion = true;
-                allowUiUpdates = false;
-
-                options.path = myLib.mkGrafanaDashboardsBundle (myLib.fetchGrafanaDashboards dashboards);
-              }
+            # Because python sucks no []
+            listenAddress = "::1";
+          };
+          node = {
+            enable = false;
+            enabledCollectors = [
+              "systemd"
+              "processes"
             ];
+            listenAddress = "[::1]";
           };
-          settings = {
-            "auth.generic_oauth" = {
-              enabled = true;
-              name = "Authelia";
-              icon = "signin";
-              client_id = "grafana";
-              client_secret = "$file__{${myLib.getSecretPath "grafana/auth/generic_oauth/client_secret"}}";
-              scopes = [
-                "openid"
-                "profile"
-                "email"
-                "groups"
-              ];
-              empty_scopes = false;
-              auth_url = "https://auth.maximizzar.org/api/oidc/authorization";
-              token_url = "https://auth.maximizzar.org/api/oidc/token";
-              api_url = "https://auth.maximizzar.org/api/oidc/userinfo";
-              login_attribute_path = "preferred_username";
-              groups_attribute_path = "groups";
-              name_attribute_path = "name";
-              use_pkce = true;
-              # role_attribute_path = (allows to map Authelia groups with Grafana groups
-              auth_style = "InHeader";
+          snmp = {
+            enable = false;
+            configuration = {
             };
-
-            database = {
-              host = "/run/postgresql";
-              type = "postgres";
-              user = config.services.grafana.settings.database.name;
-              password = "$__file{${myLib.getSecretPath "grafana/database/password"}}";
-            };
-
-            security = {
-              cookie_secure = true;
-              secret_key = "$__file{${myLib.getSecretPath "grafana/security/secret_key"}}";
-            };
-
-            server = {
-              protocol = "socket";
-              root_url = "https://grafana.maximizzar.org/";
-              enforce_domain = false;
-            };
-
-            users = {
-              default_theme = "system";
-
-              # Viewers can access and use Explore and perform temporary edits on panels in dashboards they have
-              # access to. They cannot save their changes.
-              viewers_can_edit = false;
-            };
-
-            analytics.reporting_enabled = false;
+            listenAddress = "[::1]";
+            environmentFile = myLib.getSecretPath "prometheus/exporters/snmp";
           };
         };
 
-        prometheus = {
-          enable = true;
-          listenAddress = "[::1]";
-          exporters = {
-            fritz = {
-              enable = true;
-              settings = {
-                devices = [
-                  {
-                    name = "Fritz!Box 7530 AX";
-                    hostname = "[64:ff9b::192.168.178.1]";
-                    username = "prometheus";
-                    password_file = myLib.getSecretPath "prometheus/exporters/fritz";
-                    host_info = true;
-                  }
-                ];
-                log_level = "WARNING";
-              };
-              # Because python sucks no []
-              listenAddress = "::1";
-            };
-            node = {
-              enable = true;
-              enabledCollectors = [
-                "systemd"
-                "processes"
-              ];
-              listenAddress = "[::1]";
-            };
-            snmp = {
-              enable = false;
-              configuration = {
-              };
-              listenAddress = "[::1]";
-              environmentFile = myLib.getSecretPath "prometheus/exporters/snmp";
-            };
-          };
-
-          scrapeConfigs = [
-            {
-              job_name = "node";
-              scrape_interval = "30s";
-              static_configs = [
-                {
-                  targets = [
-                    "${exporters.node.listenAddress}:${toString exporters.node.port}"
-                  ];
-                }
-              ];
-            }
-            {
-              job_name = "node-https";
-              scrape_interval = "15s";
-              scrape_timeout = "5s";
-              metrics_path = "/node";
-
-              scheme = "https";
-
-              static_configs = [
-                {
-                  targets = [
-                    "metrics.${inventory.overlay.sites.nbg.hosts.gw.hostName}.${inventory.overlay.sites.nbg.hosts.gw.domain}"
-                  ];
-                }
-              ];
-
-            }
-            {
-              job_name = "fritz-exporter";
-              scrape_interval = "60s";
-              scrape_timeout = "20s";
-              static_configs = [
-                {
-                  targets = [
-                    # Because python still sucks [] now have to go here!
-                    "[${exporters.fritz.listenAddress}]:${toString exporters.fritz.port}"
-                  ];
-                }
-              ];
-            }
-            {
-              job_name = "snmp-exporter";
-              scrape_interval = "30s";
-              static_configs = [
-                {
-                  targets = [
-                    "${exporters.snmp.listenAddress}:${toString exporters.snmp.port}"
-                  ];
-                }
-              ];
-            }
-          ];
-        };
       };
 
       # Own custom Modules

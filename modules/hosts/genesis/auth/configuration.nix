@@ -17,10 +17,6 @@
         authSecrets
       ];
 
-      disko.devices.disk.main = {
-        imageSize = "10G";
-      };
-
       networking = {
         inherit (host) hostName domain;
         nftables.enable = true;

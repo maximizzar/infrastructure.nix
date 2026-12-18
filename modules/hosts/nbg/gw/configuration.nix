@@ -323,7 +323,10 @@
 
             grafana = {
               enable = true;
-              backend.domain = "monitoring." + services_domain;
+              backend = {
+                domain = "monitoring." + services_domain;
+                port = config.services.grafana.settings.server.http_port;
+              };
             };
 
             navidrome = {
@@ -331,14 +334,6 @@
               backend = {
                 domain = "media." + services_domain;
                 path = "navidrome";
-              };
-            };
-
-            prometheus = {
-              enable = false;
-              backend = {
-                domain = "monitoring." + services_domain;
-                port = 443;
               };
             };
 

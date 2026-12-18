@@ -50,6 +50,8 @@
             add_header Alt-Svc 'h3=":443"; ma=86400' always;
           '';
 
+          #locations."/".proxyWebsockets = true;
+
           # rules for /merics/ endpoints
           locations =
             let
