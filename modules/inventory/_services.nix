@@ -12,6 +12,11 @@
     externalDomain = "https://${domain}";
     port = 8443;
   };
+  jellyfin = rec {
+    domain = "jellyfin.maximizzar.org";
+    externalDomain = "https://${domain}";
+    port = 8920;
+  };
   navidrome = rec {
     domain = "navidrome.maximizzar.org";
     BaseUrl = "https://${domain}";

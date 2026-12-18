@@ -128,6 +128,14 @@
               };
             };
 
+            jellyfin = {
+              enable = true;
+              backend = {
+                domain = "media." + services_domain;
+                port = inventory.services.jellyfin.port;
+              };
+            };
+
           };
         };
 

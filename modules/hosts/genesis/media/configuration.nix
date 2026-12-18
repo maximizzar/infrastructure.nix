@@ -11,6 +11,8 @@
       imports = with self.nixosModules; [
         qemuVm
         mediaSecrets
+
+        ./_jellyfin.nix
       ];
 
       # VirtioFS for navidrome
