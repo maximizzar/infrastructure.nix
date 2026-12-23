@@ -5,6 +5,7 @@ let
   inventory = {
     overlay = import ./_overlay.nix;
     transit = import ./_transit.nix;
+    services = import ./_services.nix;
   };
 in
 {
@@ -12,7 +13,7 @@ in
   _module.args.inventory = inventory;
 
   # NixOS
-  flake.nixosModules.inventory = { ... }: {
+  flake.nixosModules.inventory = {
     _module.args.inventory = inventory;
   };
 }

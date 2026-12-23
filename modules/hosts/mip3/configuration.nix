@@ -21,7 +21,6 @@
 
       features = {
         command-line.enable = true;
-        desktop.enable = true;
         dev-tooling.enable = true;
         gaming.enable = true;
       };

@@ -32,6 +32,8 @@
         };
       };
 
+      services.prometheus.exporters.node.enable = false;
+
       # Own custom Modules
       maximizzar = {
         # Enable various cli tools

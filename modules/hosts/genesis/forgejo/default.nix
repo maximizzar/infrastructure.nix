@@ -10,6 +10,7 @@
 let
   site = "genesis";
   service_types = [
+    "git-server"
     "forgejo"
   ];
   host = inventory.overlay.sites.genesis.hosts.forgejo;

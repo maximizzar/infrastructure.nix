@@ -5,6 +5,7 @@
   flake.nixosModules.authConfiguration =
     {
       config,
+      lib,
       ...
     }:
     let
@@ -13,13 +14,8 @@
     {
       imports = with self.nixosModules; [
         qemuVm
-        authServer
         authSecrets
       ];
-
-      disko.devices.disk.main = {
-        imageSize = "10G";
-      };
 
       networking = {
         inherit (host) hostName domain;
@@ -30,23 +26,18 @@
         };
       };
 
-      # Own custom Modules
-      maximizzar = {
-        # Enable various cli tools
-        cliTooling = {
-          enable = true;
-        };
+      # Override default cert due to missing webserver
+      security.acme.certs."${config.networking.fqdn}" = {
+        domain = config.networking.fqdn;
+        # open port 80 on it self.
+        webroot = lib.mkForce null;
+        listenHTTP = "[::]:80";
+        group = "authelia-maximizzar.org";
+        postRun = "systemctl reload authelia-maximizzar.org.service";
+      };
 
-        knownHosts = {
-          gitRemotes.enable = true;
-          guests.enable = true;
-          machines.enable = true;
-        };
-
-        authServer = {
-          enable = true;
-          openFirewall = true;
-
+      services.authelia.instances."maximizzar.org" =
+        let
           jwtSecretFile = config.sops.secrets."authelia/jwtSecret".path;
           oidcHmacSecretFile = config.sops.secrets."authelia/oidcHmacSecret".path;
           oidcIssuerPrivateKeyFile = config.sops.secrets."authelia/oidcIssuerPrivateKey".path;
@@ -54,9 +45,30 @@
           storageEncryptionKeyFile = config.sops.secrets."authelia/storageEncryptionKey".path;
 
           usersDatabase = config.sops.secrets."authelia/usersDatabase".path;
+        in
+        {
+          enable = true;
+          settings = {
+            authentication_backend.file.path = usersDatabase;
+            identity_providers.oidc.jwks = [
+              { key = oidcIssuerPrivateKeyFile; }
+            ];
+          };
+
+          secrets = {
+            manual = !config.services.authelia.instances."maximizzar.org".enable;
+            inherit
+              jwtSecretFile
+              oidcHmacSecretFile
+              oidcIssuerPrivateKeyFile
+              sessionSecretFile
+              storageEncryptionKeyFile
+              ;
+          };
+
         };
 
-        networking.default.MACAddress = host.MACAddress;
-      };
+      # Own custom Modules
+      maximizzar.networking.default.MACAddress = host.MACAddress;
     };
 }

@@ -8,128 +8,128 @@
 {
   hagezi-doh = {
     pname = "hagezi-doh";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/doh.txt";
-      sha256 = "sha256-KDYhwo6WJNtt0yXa3xzt4B9cX+8K858OcsRkfmGNTNc=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/doh.txt";
+      sha256 = "sha256-+6ZvxGjcSWYSBBOaj1WWusX+ibE4FbYDgkdOv2NTGuA=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-gambling = {
     pname = "hagezi-gambling";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/gambling.txt";
-      sha256 = "sha256-Ew+qd4PEHhyxJImbtGGouWItc5F149+cyUeDw8sWZRI=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/gambling.txt";
+      sha256 = "sha256-3xfeI30MToqRx09x//XdoR63SgVteMrktsJfzPnvyng=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-hoster = {
     pname = "hagezi-hoster";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/hoster.txt";
-      sha256 = "sha256-oowGfyXEgGguAREjWvnRo5lHi9jxtSRYA5PnZhdgoYA=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/hoster.txt";
+      sha256 = "sha256-w2KbAZJY+mttuMfRQTF3s/rHz93HQaYho+CkI3VpBAQ=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-amazon = {
     pname = "hagezi-native-amazon";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.amazon.txt";
-      sha256 = "sha256-XZuTSRlOVvpvJB3nuq07peekv0E+nJyufdG48EtWyGs=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.amazon.txt";
+      sha256 = "sha256-9Ifq6xMc7SFjqoCGmK7poasv39pttHf+oyYIAwknx9A=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-apple = {
     pname = "hagezi-native-apple";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.apple.txt";
-      sha256 = "sha256-K0hYyuuJu4DS1gyPrnSSEB1z/boVdFdresxcOqLEHU4=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.apple.txt";
+      sha256 = "sha256-WzCsQR0MsKgStnVcOxjG3ahpLAxgLDywpdbRws8hOIo=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-huawei = {
     pname = "hagezi-native-huawei";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.huawei.txt";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.huawei.txt";
       sha256 = "sha256-XxaX4SfXF3tWunraxFjKt/juZXFaLYZisu2SEsNf8Jw=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-lgwebos = {
     pname = "hagezi-native-lgwebos";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.lgwebos.txt";
-      sha256 = "sha256-as4D1ta4yBkKsvrlzIpV6TkECPovRr6xtmjQoxNKbZ4=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.lgwebos.txt";
+      sha256 = "sha256-pznEkx2egY2S20zcYzWzB4Li1+sTP+0t461qI9ifGeY=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-oppo-realme = {
     pname = "hagezi-native-oppo-realme";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.oppo-realme.txt";
-      sha256 = "sha256-hOyvFenJO1Bmw1ZcB08jxCo3CWmGjDPqmfSNSayEx1A=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.oppo-realme.txt";
+      sha256 = "sha256-VdpHTh9DYcF5vHpVW5m1dp+q7sEootf4UVeBxIp/8Bs=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-roku = {
     pname = "hagezi-native-roku";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.roku.txt";
-      sha256 = "sha256-/0E1PjGQNDPu1VMqqM2y1ftYbuxQEwyGkfhZbbg2/nQ=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.roku.txt";
+      sha256 = "sha256-VPi3u4wJ9sa8zLd63r3u/BUl/8TCawBuTVWAUNIO4aY=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-samsung = {
     pname = "hagezi-native-samsung";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.samsung.txt";
-      sha256 = "sha256-cKXPSTmbpTqe7Ih3xxOlwfRZp24BpZCpEau//cBl91M=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.samsung.txt";
+      sha256 = "sha256-/l1Y6HAuO8JjuIS1H4BJ2FZYiE3wRhf5L7+bxtPs5Wg=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-tiktok = {
     pname = "hagezi-native-tiktok";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.tiktok.extended.txt";
-      sha256 = "sha256-rJDyh8YHwaTP7xU7p1gdVNlDAQXYJ6aDhEJCWWUsm2s=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.tiktok.extended.txt";
+      sha256 = "sha256-n4ost0ibB+UfmuhHErE1fGLH0jzLcv4OrYwIuRdSV48=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-vivo = {
     pname = "hagezi-native-vivo";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.vivo.txt";
-      sha256 = "sha256-L5fSYwHB8KDBiWGEifa8TdODY9cB8+o1dAS2yXQH1Lc=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.vivo.txt";
+      sha256 = "sha256-6IoFvQEoLgQmS16/x54bZTu48iTKL4I7k7Fzxzsn58Q=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-winoffice = {
     pname = "hagezi-native-winoffice";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.winoffice.txt";
-      sha256 = "sha256-fTtnBc5L2Au2AeNo5A51JGG9Oo9Zw0dZGJohe5OF9hM=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.winoffice.txt";
+      sha256 = "sha256-CsdKpv396adCP5xCt0Rq2Q1AzOElZcHfd/xkbAlf/OU=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
   hagezi-native-xiaomi = {
     pname = "hagezi-native-xiaomi";
-    version = "7ee20883e21278d4d20c8a98a340fc58897b35f4";
+    version = "0911a200650eebac7abe27d501cfd108eb4e1a54";
     src = fetchurl {
-      url = "https://gitlab.com/hagezi/mirror/-/raw/7ee20883e21278d4d20c8a98a340fc58897b35f4/dns-blocklists/rpz/native.xiaomi.txt";
-      sha256 = "sha256-nqrollJ8dyZiRXleCGMWnrefC+W7HORSDS3sVaN96do=";
+      url = "https://gitlab.com/hagezi/mirror/-/raw/0911a200650eebac7abe27d501cfd108eb4e1a54/dns-blocklists/rpz/native.xiaomi.txt";
+      sha256 = "sha256-67pVGcgMlmhxEbpfYrm+8yctqDmsRd1z++JqnKYYZNk=";
     };
-    date = "2026-11-29";
+    date = "2026-12-23";
   };
 }

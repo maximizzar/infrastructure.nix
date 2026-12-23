@@ -34,6 +34,8 @@
         };
       };
 
+      services.nginx.enable = true;
+
       # Own custom Modules
       maximizzar = {
         resolver = {

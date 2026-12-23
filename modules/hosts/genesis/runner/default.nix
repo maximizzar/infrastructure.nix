@@ -10,7 +10,7 @@
 let
   site = "genesis";
   service_types = [
-    "forgejo"
+    #"forgejo"
   ];
   host = inventory.overlay.sites.genesis.hosts.runner;
 in

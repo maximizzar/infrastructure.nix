@@ -14,7 +14,7 @@
     };
 
     disko = {
-      devices.disk.main.imageSize = lib.mkDefault "8G";
+      devices.disk.main.imageSize = lib.mkDefault "16G";
       imageBuilder.imageFormat = "qcow2";
     };
 

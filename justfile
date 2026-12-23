@@ -34,7 +34,7 @@ deploy-local flake:
 
 # Use deploy-rs to deploy a group of hosts
 deploy-group group:
-    deploy . --log-dir ./logs --skip-checks --groups {{ group }} --fast-connection true
+    deploy . --log-dir ./logs --skip-checks --groups {{ group }} --fast-connection true -- --show-trace
 
 generate-client-secret:
     authelia crypto hash generate pbkdf2 --variant sha512 --random --random.length 48 --random.charset alphanumeric
@@ -54,7 +54,7 @@ test-build host:
     nix build .#nixosConfigurations.{{ host }}.config.system.build.toplevel --no-link
 
 # Updates nvfetcheres _sources and generates a git commit with changes
-nvfetcher:
+update-nvfetcher:
     @echo "saving current workspace state..."
     git stash push -m "temp-stash-for-nvfetcher"
 
@@ -68,8 +68,23 @@ nvfetcher:
     @echo "Restoring workspace..."
     git stash pop
 
+# Updates the devenv Lockfile and generates git commit with changes
+update-devenv:
+    @echo "Saving current workspace state..."
+    git stash push -m "temp-stash-for-update"
+
+    @echo "Updating devenv.lock..."
+    devenv update
+
+    @echo "Committing lockfile..."
+    git add devenv.lock
+    git commit -m "chore(devenv): update lockfile"
+
+    @echo "Restoring workspace..."
+    git stash pop
+
 # Updates Lockfile and generates git commit with changes
-update:
+update-flake:
     @echo "Saving current workspace state..."
     git stash push -m "temp-stash-for-update"
 
@@ -78,7 +93,7 @@ update:
 
     @echo "Committing lockfile..."
     git add flake.lock
-    git commit -m "chore: update flake.lock"
+    git commit -m "chore(flake): update lockfile"
 
     @echo "Restoring workspace..."
     git stash pop

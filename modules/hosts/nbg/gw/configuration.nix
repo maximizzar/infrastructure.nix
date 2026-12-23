@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 maximizzar <mail@maximizzar.de>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-{ self, ... }: {
+{ inputs, self, ... }: {
   flake.nixosModules.gw-nbgConfiguration =
     {
       config,
@@ -33,14 +33,81 @@
         vpn
         dnsdist
         proxy
+
+        inputs.blocklist-updater.nixosModules.blocklist-updater
       ];
+
+      # bandaid to fix deploy errors due to missing dns resolution
+      # from missing genesis site
+      systemd.services.nginx = {
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+        serviceConfig.ExecStartPre = [
+          ""
+          "+${pkgs.writeShellScript "wait-for-auth-dns" ''
+            for i in $(seq 1 30); do
+              if ${pkgs.bind.dnsutils}/bin/nslookup auth.services.genesis.maximizzar.org >/dev/null 2>&1; then
+                echo "Remote DNS is available."
+                exit 0
+              fi
+
+              echo "Waiting for remote DNS ($i/30)..."
+              sleep 2
+            done
+
+            echo "Remote DNS did not become available."
+            exit 1
+          ''}"
+        ];
+      };
 
       environment.systemPackages = with pkgs; [
         dnsutils
       ];
 
-      services.openssh.enable = true;
-      services.qemuGuest.enable = true;
+      services = {
+        openssh.enable = true;
+        qemuGuest.enable = true;
+        blocklist-updater = {
+          enable = true;
+
+          blocklistedASNs = [
+            9498 # Bharti Airtel Ltd.
+            14061 # DigitalOcean LLC
+            16276 # OVH SAS
+            47890 # UNMANAGED LTD
+            48090 # TECHOFF SRV LIMITED
+            58215 # Omniline Investment s.r.o.
+            137409 # GSL Networks Pty LTD
+            153947 # FAST ZONE IT
+            154383 # ZORNTECH WEB SOLUTIONS
+            197170 # TechTies Inc.
+            198364 # BANATSYNC SRL
+            211590 # Bucklog SARL
+            212477 # RoyaleHosting B.V.
+            215929 # Data Campus Limited
+            216014 # BestDC Limited
+            396982 # Google Cloud Platform
+            402253 # SKN Subnet & Telecom Ltd
+          ];
+
+          blocklistedCountries = [
+            "cn"
+            "ro"
+            "ru"
+          ];
+
+          blocklistedIPs = [
+            "36.163.118.0/24"
+            "117.250.79.0/24"
+          ];
+
+          updateAt = [
+            "Wed 14:00:00"
+            "Sun 19:00:00"
+          ];
+        };
+      };
 
       users.users.maximizzar.enable = true;
       security.sudo.wheelNeedsPassword = false;
@@ -56,7 +123,9 @@
         nftables.enable = true;
         firewall = {
           enable = true;
+          backend = "nftables";
 
+          allowPing = true;
         };
       };
 
@@ -146,10 +215,6 @@
           gitRemotes.enable = true;
           guests.enable = true;
           machines.enable = true;
-        };
-
-        metrics = {
-          enable = true;
         };
 
         containers = {
@@ -258,10 +323,21 @@
 
             grafana = {
               enable = true;
-              backend.domain = "monitoring." + services_domain;
+              backend = {
+                domain = "monitoring." + services_domain;
+                port = inventory.services.grafana.port;
+              };
             };
 
             navidrome = {
+              enable = true;
+              backend = {
+                domain = "media." + services_domain;
+                path = "/navidrome";
+              };
+            };
+
+            cloud = {
               enable = true;
               backend = {
                 domain = services_domain;
@@ -269,11 +345,11 @@
               };
             };
 
-            prometheus = {
-              enable = false;
+            immich = {
+              enable = true;
               backend = {
-                domain = "monitoring." + services_domain;
-                port = 443;
+                domain = "media." + services_domain;
+                port = inventory.services.immich.port;
               };
             };
 
@@ -283,7 +359,7 @@
         networking.default = {
           enable = true;
           Interface = upstream_dummy;
-          MACAddress = host.MACAddress;
+          inherit (host) MACAddress;
         };
       };
     };

@@ -7,7 +7,6 @@
     let
       cfg = config.maximizzar.vpn;
       modules = [
-        ./_exporter.nix
         ./_firewall.nix
         ./_kernelmodules.nix
         ./_wireguard.nix
@@ -61,20 +60,6 @@
             }
 
           );
-        };
-
-        metrics = {
-          enable = lib.mkOption {
-            default = config.maximizzar.metrics.enable;
-            description = "NGINX protected metrics";
-          };
-
-          domain = lib.mkOption {
-            type = lib.types.str;
-            description = "Under which domain the hosts metrics will be exposed.";
-            default = config.maximizzar.metrics.domain;
-          };
-
         };
 
         persistentKeepalive = lib.mkOption {

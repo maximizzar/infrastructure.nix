@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 maximizzar <mail@maximizzar.de>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-{ self, inputs, ... }: {
+{ self, ... }: {
   flake.nixosModules.container = { lib, ... }: {
     imports = [
       self.nixosModules.base
@@ -14,7 +14,6 @@
 
     systemd.network.enable = true;
     networking.useHostResolvConf = lib.mkForce false;
-    services.resolved.enable = lib.mkDefault true;
 
     # Configure main interface
     systemd.network.networks."10-eth0" = {

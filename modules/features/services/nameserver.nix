@@ -53,6 +53,7 @@
           ca.subdomains.root.AAAA = [ "fd80:3aa8:691a:ff01:be24:11ff:fe6c:5622" ];
 
           auth.AAAA = [ hosts.gw.Ipv6Address ];
+          cloud.AAAA = [ hosts.gw.Ipv6Address ];
           forgejo = {
             # Catchall does not work with subdomains that have subdomains.
             # so we set an AAAA for forgejo as well
@@ -62,6 +63,9 @@
             };
           };
           grafana.AAAA = [ hosts.gw.Ipv6Address ];
+          immich.AAAA = [ hosts.gw.Ipv6Address ];
+          jellyfin.AAAA = [ hosts.gw.Ipv6Address ];
+          prometheus.AAAA = [ hosts.gw.Ipv6Address ];
           navidrome.AAAA = [ hosts.gw.Ipv6Address ];
         }
         # Site genesis

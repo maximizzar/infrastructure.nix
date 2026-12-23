@@ -13,6 +13,12 @@
       programs.firefox = {
         enable = lib.mkDefault config.features.desktop.enable;
 
+        # disable nova, because it's broken right now
+        autoConfig = ''
+          //
+          unlockPref("browser.nova.enabled");
+        '';
+
         policies = {
           # Updates & Background Services
           AppAutoUpdate = false;

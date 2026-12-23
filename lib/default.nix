@@ -68,7 +68,7 @@
             jq '
               walk(
                 if type == "string" then
-                  gsub("\\$\\{DS_PROMETHEUS\\}|\\$DS_PROMETHEUS"; "prometheus")
+                  gsub("\\$\\{DS_(PROMETHEUS|VICTORIAMETRICS)\\}|\\$DS_(PROMETHEUS|VICTORIAMETRICS)\\b"; "prometheus")
                 else
                   .
                 end
