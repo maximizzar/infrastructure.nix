@@ -4,6 +4,6 @@
 {
   flake.nixosModules.nix = { lib, ... }: {
     nix.enable = true;
-    system.stateVersion = lib.mkDefault "26.11";
+    system.stateVersion = lib.mkDefault "26.05";
   };
 }
