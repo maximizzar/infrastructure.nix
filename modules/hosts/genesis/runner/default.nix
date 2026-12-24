@@ -8,7 +8,7 @@
   ...
 }:
 let
-  site = "genesis";
+  site = "_genesis";
   service_types = [
     #"forgejo"
   ];

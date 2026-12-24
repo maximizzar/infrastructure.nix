@@ -12,6 +12,12 @@
 
   services = {
     immich.enable = true;
+    postgresql.ensureUsers = [
+      {
+        name = "immich";
+        ensureClauses.superuser = true;
+      }
+    ];
 
     # vHost
     nginx.virtualHosts."${config.networking.hostName}-immich" = {
