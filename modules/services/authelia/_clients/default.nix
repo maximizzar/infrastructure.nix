@@ -7,6 +7,7 @@
     ./grafana.nix
     ./immich.nix
     ./mealie.nix
+    ./navidrome.nix
     ./opencloud.nix
   ];
 }

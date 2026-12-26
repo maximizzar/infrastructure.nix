@@ -2,11 +2,14 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  flake.nixosModules.services = { inventory, ... }: {
+  flake.nixosModules.services = { inventory, upkgs, ... }: {
     services.navidrome = {
+      package = upkgs.navidrome;
       withPlugins = p: [
         p.apple-music
         p.listenbrainz-daily-playlist
+        p.lyrics-plugin
+        p.oidc-plugin
       ];
 
       settings = {
