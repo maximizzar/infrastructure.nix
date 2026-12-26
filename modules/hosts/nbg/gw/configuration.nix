@@ -333,7 +333,7 @@
               enable = true;
               backend = {
                 domain = "media." + services_domain;
-                path = "/navidrome";
+                port = inventory.services.navidrome.port;
               };
             };
 
