@@ -36,6 +36,11 @@ deploy-local flake:
 deploy-group group:
     deploy . --log-dir ./logs --skip-checks --groups {{ group }} --fast-connection true -- --show-trace
 
+# Prompts for a password and hashes it with argon2
+hash-password:
+    authelia crypto hash generate argon2
+
+# Generates a OIDC client_secret (plain and hash)
 generate-client-secret:
     authelia crypto hash generate pbkdf2 --variant sha512 --random --random.length 48 --random.charset alphanumeric
 
