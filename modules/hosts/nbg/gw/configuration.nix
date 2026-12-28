@@ -28,8 +28,6 @@
         gw-nbgSecrets
         containers
 
-        cliTooling
-
         vpn
         dnsdist
         proxy
@@ -211,16 +209,6 @@
 
       # Own custom Modules
       maximizzar = {
-        cliTooling = {
-          enable = true;
-          sys = true;
-        };
-
-        knownHosts = {
-          gitRemotes.enable = true;
-          guests.enable = true;
-          machines.enable = true;
-        };
 
         containers = {
           pforgejo = {
