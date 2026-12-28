@@ -19,7 +19,7 @@ in
   };
 
   flake.deploy.nodes."${host.hostName}" = {
-    hostname = host.Ipv6Address;
+    hostname = host.public.Ipv6Address;
     groups = [ site ];
     profiles.system = {
       user = "root";

@@ -11,8 +11,12 @@ in
     domain = infra_domain;
 
     MACAddress = "02:a2:57:a0:dd:70";
-    Ipv4Address = "178.105.53.186";
-    Ipv6Address = "2a01:4f8:c2c:bd86:a2:57ff:fea0:dd70";
+    Ipv6Address = "fd80:3aa8:691a:fe00:a2:57ff:fea0:dd70";
+
+    public = {
+      Ipv4Address = "178.105.53.186";
+      Ipv6Address = "2a01:4f8:c2c:bd86:a2:57ff:fea0:dd70";
+    };
 
     containers = {
       pforgejo = {

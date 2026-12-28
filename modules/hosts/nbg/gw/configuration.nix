@@ -37,6 +37,11 @@
         inputs.blocklist-updater.nixosModules.blocklist-updater
       ];
 
+      features = {
+        command-line.enable = true;
+        server.enable = true;
+      };
+
       # bandaid to fix deploy errors due to missing dns resolution
       # from missing genesis site
       systemd.services.nginx = {

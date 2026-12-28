@@ -16,6 +16,7 @@
           let
             exporters = config.services.prometheus.exporters;
             genesis = inventory.overlay.sites.genesis;
+            nbg = inventory.overlay.sites.nbg;
           in
           [
             {
@@ -56,6 +57,8 @@
                     "${genesis.hosts.gw.hostName}.${genesis.hosts.gw.domain}"
                     "${genesis.hosts.media.hostName}.${genesis.hosts.media.domain}"
                     "${genesis.hosts.resolver.hostName}.${genesis.hosts.resolver.domain}"
+
+                    "${nbg.hosts.gw.hostName}.${nbg.hosts.gw.domain}"
                   ];
                 }
               ];
@@ -76,6 +79,8 @@
                     "${genesis.hosts.gw.hostName}.${genesis.hosts.gw.domain}"
                     "${genesis.hosts.media.hostName}.${genesis.hosts.media.domain}"
                     "${genesis.hosts.resolver.hostName}.${genesis.hosts.resolver.domain}"
+
+                    "${nbg.hosts.gw.hostName}.${nbg.hosts.gw.domain}"
                   ];
                 }
               ];
