@@ -13,6 +13,7 @@ in
       allowedIPsAsRoutes = true;
       inherit (cfg) ips privateKeyFile;
       listenPort = cfg.port;
+      mtu = 1400;
 
       peers = map (peer: {
         inherit (peer)

@@ -4,10 +4,18 @@
 { config, inventory, ... }: {
 
   # VirtioFS
-  fileSystems."${config.services.immich.mediaLocation}" = {
-    device = "immich";
-    fsType = "virtiofs";
-    options = [ "nofail" ];
+  fileSystems = {
+    "${config.services.immich.mediaLocation}" = {
+      device = "immich";
+      fsType = "virtiofs";
+      options = [ "nofail" ];
+    };
+
+    "/mnt/immich-external" = {
+      device = "immich-external";
+      fsType = "virtiofs";
+      options = [ "nofail" ];
+    };
   };
 
   services = {
