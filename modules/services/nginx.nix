@@ -12,12 +12,12 @@
     }:
     let
       monitoring = inventory.overlay.sites.genesis.hosts.monitoring;
-      workstation = inventory.overlay.sites.genesis.hosts.workstation;
       gw = inventory.overlay.sites.genesis.hosts.gw;
     in
     {
       services.nginx = {
-        clientMaxBodySize = "100m";
+        enableReload = false;
+        clientMaxBodySize = "150m";
         commonHttpConfig = ''
           set_real_ip_from ${gw.bridges.exec.Ipv6Address};
           set_real_ip_from ${gw.bridges.dmz.Ipv6Address};
