@@ -45,7 +45,10 @@
       ];
 
       services = {
-        openssh.enable = true;
+        openssh = {
+          enable = true;
+          allowSFTP = true;
+        };
         qemuGuest.enable = true;
         blocklist-updater = {
           enable = true;

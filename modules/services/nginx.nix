@@ -35,6 +35,12 @@
         recommendedProxySettings = lib.mkDefault true;
         recommendedUwsgiSettings = lib.mkDefault true;
 
+        virtualHosts."_" = {
+          default = true;
+          rejectSSL = true;
+          locations."/".return = "444";
+        };
+
         virtualHosts."${config.networking.hostName}" = lib.mkIf (!config.boot.isContainer) {
           serverName = config.networking.fqdn;
 
